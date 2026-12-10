@@ -17,8 +17,8 @@ def onAppStart(app):
     app.circleR = 100
 
     app.score = 0
-    app.high_score = ls_get("mre_game_high_score", 0)
-    app.last_score = ls_get("mre_game_last_score", 0)
+    app.high_score = ls_get("arlo_game_high_score", 0)
+    app.last_score = ls_get("arlo_game_last_score", 0)
 
 #CONTROLLER - automatic updates
 def onStep(app):
@@ -31,11 +31,11 @@ def onMousePress(app, mouseX, mouseY):
     app.rectFill = 'orange' if app.rectFill == 'red' else 'red'
     app.score += 1
     if(mouseY < 100):
-        ls_set("mre_game_last_score", app.score)
+        ls_set("arlo_game_last_score", app.score)
         app.last_score = app.score
         if app.score > app.high_score:
             app.high_score = app.score
-            ls_set("mre_game_high_score", app.score)
+            ls_set("arlo_game_high_score", app.score)
 
 #VIEW - only drawing, no state changes
 def redrawAll(app):
